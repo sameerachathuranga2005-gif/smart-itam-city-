@@ -265,6 +265,7 @@ p, span, h1, h2, h3, h4, h5, h6, input, textarea, label {
   letter-spacing: 1.5px;
   text-transform: uppercase;
   background: linear-gradient(90deg, #ffffff, #00d2ff, #ffffff);
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -341,23 +342,27 @@ p, span, h1, h2, h3, h4, h5, h6, input, textarea, label {
   color: #ffd700;
   text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
   transform: translate(-50%, -50%) scale(1.1);
+}
 
 /* =========================================
-   Mobile Responsive Fixes 
+   8. MOBILE RESPONSIVE FIXES 
    ========================================= */
 
 @media (max-width: 768px) {
-    /* 1. Header & Search Bar Fix */
+    .container {
+        padding: 0 15px;
+    }
+
     .main-header {
         flex-direction: column;
         gap: 15px;
         padding: 15px;
     }
+    
     .search-bar {
         width: 100%;
     }
     
-    /* 2. Navigation Links Fix (Wrap වීම සඳහා) */
     .sub-nav, .category-links {
         flex-wrap: wrap;
         justify-content: center;
@@ -365,27 +370,25 @@ p, span, h1, h2, h3, h4, h5, h6, input, textarea, label {
         line-height: 1.8;
     }
 
-    /* 3. Hero Banners Fix (එක යට එකට පෙන්වීමට) */
     .hero-banners {
+        display: flex;
         flex-direction: column;
-        padding: 10px;
+        padding: 0;
         gap: 15px;
     }
+    
     .hero-banners img {
         width: 100%;
         height: auto;
     }
 
-    /* 4. Category Grid Fix (Mobile එකේදී Card 2ක් පමණක් පෙන්වීමට) */
     .category-grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 15px;
-        padding: 10px;
     }
 }
 
-/* ඉතා කුඩා ෆෝන් සඳහා (Card 1ක් පමණක් පෙන්වීමට) */
 @media (max-width: 480px) {
     .category-grid {
         grid-template-columns: 1fr;
